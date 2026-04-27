@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aman Pandey — nao Labs</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --paper: #f5f2ed;
+    --accent: #1a472a;
+    --accent-light: #2d6a4f;
+    --muted: #6b6560;
+    --rule: #d4cfc8;
+    --tag-bg: #e8f5e9;
+    --tag-text: #1a472a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 64px 64px;
+    position: relative;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 32px;
+    gap: 24px;
+  }
+
+  .name-block h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+  }
+
+  .name-block .role-tag {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .name-block .role-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .contact-block {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .contact-block a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ── BODY GRID ── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0 48px;
+  }
+
+  /* ── LEFT COLUMN ── */
+  .left-col {
+    padding-top: 2px;
+  }
+
+  .sidebar-section {
+    margin-bottom: 32px;
+  }
+
+  .sidebar-section h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .skill-group {
+    margin-bottom: 14px;
+  }
+
+  .skill-group-label {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 2px;
+    font-weight: 400;
+  }
+
+  .tag.dark {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .sidebar-list {
+    list-style: none;
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 2;
+  }
+
+  .sidebar-list li::before {
+    content: '→ ';
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+  }
+
+  /* ── RIGHT COLUMN ── */
+  .right-col section {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .right-col section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .section-header .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* Summary */
+  .summary-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink);
+    font-weight: 300;
+  }
+
+  .summary-text strong {
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* Experience */
+  .exp-item {
+    margin-bottom: 20px;
+  }
+
+  .exp-item:last-child { margin-bottom: 0; }
+
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+
+  .exp-company {
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .exp-role {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 6px;
+    font-family: 'DM Serif Display', serif;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-bullets li {
+    font-size: 12.5px;
+    color: #2a2825;
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+
+  .exp-bullets li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  /* Open Source — special treatment */
+  .oss-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 16px;
+    margin-bottom: 10px;
+    align-items: start;
+  }
+
+  .oss-repo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .oss-stars {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 1px;
+  }
+
+  .oss-desc {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: -4px;
+  }
+
+  .oss-highlight {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 10.5px;
+    font-family: 'DM Mono', monospace;
+    padding: 1px 6px;
+    border-radius: 2px;
+    margin-top: 3px;
+  }
+
+  /* Education */
+  .edu-item .exp-top { margin-bottom: 1px; }
+
+  /* Decoration */
+  .corner-mark {
+    position: fixed;
+    bottom: 32px;
+    right: 40px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--rule);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 40px 48px; }
+    .corner-mark { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="name-block">
+      <h1>Aman Pandey</h1>
+      <div class="role-tag">Software / AI Engineering Intern — nao Labs</div>
+    </div>
+    <div class="contact-block">
+      <div>amankumarpandeyin@gmail.com</div>
+      <div><a href="https://github.com/ixchio">github.com/ixchio</a></div>
+      <div><a href="https://linkedin.com/in/amanxxpandey">linkedin.com/in/amanxxpandey</a></div>
+      <div>Punjab, India</div>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="body-grid">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="left-col">
+
+      <div class="sidebar-section">
+        <h3>AI / Agents</h3>
+        <div class="tags">
+          <span class="tag dark">LangGraph</span>
+          <span class="tag dark">LangChain</span>
+          <span class="tag dark">RAG</span>
+          <span class="tag">OpenAI SDK</span>
+          <span class="tag">Anthropic</span>
+          <span class="tag">MCP</span>
+          <span class="tag">Agentic Workflows</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Backend</h3>
+        <div class="tags">
+          <span class="tag dark">Python</span>
+          <span class="tag dark">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Redis</span>
+          <span class="tag">Docker</span>
+          <span class="tag">AWS</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Frontend</h3>
+        <div class="tags">
+          <span class="tag dark">Node.js</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Data</h3>
+        <div class="tags">
+          <span class="tag">SQL</span>
+          <span class="tag">Vector DBs</span>
+          <span class="tag">Embeddings</span>
+          <span class="tag">Analytics pipelines</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Published</h3>
+        <ul class="sidebar-list">
+          <li>ragbox-core (PyPI)</li>
+          <li>ai-agent-vcr (PyPI)</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Education</h3>
+        <div style="font-size:12.5px; line-height:1.7;">
+          <strong>B.Tech Computer Science</strong><br>
+          <span style="color:var(--muted);">Lovely Professional University</span><br>
+          <span style="font-family:'DM Mono',monospace;font-size:10.5px;color:var(--muted);">2022 — May 2026</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT MAIN -->
+    <main class="right-col">
+
+      <!-- SUMMARY -->
+      <section>
+        <div class="section-header">
+          <h2>About</h2>
+          <div class="section-rule"></div>
+        </div>
+        <p class="summary-text">
+          Final-year CS student and practising AI Engineer obsessed with open-source and agentic systems.
+          I build <strong>RAG pipelines, AI agents, and developer tooling</strong> — the exact intersection nao Labs sits on.
+          I've shipped to 65K-star repos, patched a production CVE, and run a system handling
+          <strong>1,200+ autonomous executions per day</strong>. I contribute first, ask questions later.
+        </p>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section>
+        <div class="section-header">
+          <h2>Experience</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-top">
+            <span class="exp-company">Qubicsquare Technologies</span>
+            <span class="exp-date">2024 — Present</span>
+          </div>
+          <div class="exp-role">AI Engineer</div>
+          <ul class="exp-bullets">
+            <li>Built <strong>Agent Sandbox Runtime</strong> — 1,200+ autonomous executions/day at 99.9% uptime using LangGraph + FastAPI + Docker.</li>
+            <li>Designed multi-step RAG pipelines with contextual retrieval, re-ranking, and structured output parsing.</li>
+            <li>Shipped production agentic workflows integrating tool use, memory, and streaming responses.</li>
+            <li>Owned infra on AWS (ECS, RDS, ElastiCache) and internal Python SDK development.</li>
+          </ul>
+        </div>
+
+      </section>
+
+      <!-- OPEN SOURCE -->
+      <section>
+        <div class="section-header">
+          <h2>Open Source</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="oss-item">
+          <span class="oss-repo">OpenHands (All Hands AI)</span>
+          <span class="oss-stars">★ 65K</span>
+          <div class="oss-desc">
+            Founding Member of OpenHands Champions Program — fewer than 10 people globally. Merged multiple PRs including a <span class="oss-highlight">CVE security patch shipped in v1.8.2</span>. Direct Slack relationship with CEO Robert Brennan and lead maintainer Graham Neubig (CMU).
+          </div>
+        </div>
+
+        <div class="oss-item">
+          <span class="oss-repo">LangChain</span>
+          <span class="oss-stars">★ 127K</span>
+          <div class="oss-desc">Merged PR improving core chain functionality. Directly relevant to nao's LLM orchestration layer.</div>
+        </div>
+
+        <div class="oss-item">
+          <span class="oss-repo">Astro</span>
+          <span class="oss-stars">★ 47K</span>
+          <div class="oss-desc">PR #15017 merged and shipped in v5.16.11 — Node.js/frontend ecosystem.</div>
+        </div>
+
+        <div class="oss-item">
+          <span class="oss-repo">ragbox-core &amp; ai-agent-vcr</span>
+          <span class="oss-stars">PyPI</span>
+          <div class="oss-desc">Two published Python packages — RAG abstractions and agent testing tooling. Both open-source.</div>
+        </div>
+
+      </section>
+
+      <!-- WHY NAO -->
+      <section>
+        <div class="section-header">
+          <h2>Why nao Labs</h2>
+          <div class="section-rule"></div>
+        </div>
+        <p class="summary-text">
+          nao-cli is Python, nao-ui is Node.js — that's my exact stack. The analytics agent problem is one I've thought about:
+          most data tooling gives you a dashboard and calls it AI. nao is building something that actually <em>reasons</em> over data.
+          I've published <strong>ragbox-core</strong> specifically for this retrieval-over-structured-context pattern.
+          I want to contribute to the open-source repo and help ship the agentic analytics layer with the founders directly.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="corner-mark">Aman Pandey · 2026</div>
+</div>
+</body>
+</html>
